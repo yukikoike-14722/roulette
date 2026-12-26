@@ -1,0 +1,143 @@
+@charset "utf-8";
+:root {
+  --ink: #14161c;
+  --muted: #646b78;
+  --accent: #1b2ed1;
+  --whole: min(86vw, 44dvh, 400px); /* 全体を見せるときの円の直径 */
+  --zoom: 1.9;                      /* 回すときに何倍まで寄るか */
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  padding: calc(env(safe-area-inset-top) + 16px) 0 calc(env(safe-area-inset-bottom) + 20px);
+  background: #fff;
+  color: var(--ink);
+  font-family: "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 円と針。#disc は寄ったときの大きさで作り、普段は縮めて全体を見せる。
+   上端を基準に拡大するので、針の位置は変わらない */
+#stage { position: relative; padding-top: 26px; margin-bottom: 26px; }
+#view {
+  position: relative;
+  width: min(100%, 480px);
+  height: var(--whole);
+  margin: 0 auto;
+  overflow: hidden;
+}
+#disc {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--whole) * var(--zoom));
+  aspect-ratio: 1;
+  margin-left: calc(var(--whole) * var(--zoom) / -2);
+  transform: scale(calc(1 / var(--zoom)));
+  transform-origin: 50% 0;
+  transition: transform .9s cubic-bezier(.65, 0, .2, 1);
+}
+#wheel { display: block; width: 100%; height: 100%; }
+#needle {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 18px);
+  width: 36px;
+  height: 40px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0;
+  transition: scale .9s cubic-bezier(.65, 0, .2, 1);
+}
+[data-state="spinning"] #disc, [data-state="result"] #disc { transform: none; }
+[data-state="spinning"] #needle, [data-state="result"] #needle { scale: 1.3; }
+#burst { position: absolute; top: 90px; left: 50%; pointer-events: none; }
+#burst i { position: absolute; width: 14px; height: 14px; margin: -7px; border-radius: 50%; }
+
+/* 操作部 */
+#editor, #result { max-width: 440px; margin: 0 auto; padding: 0 22px; transition: opacity .3s; }
+[data-state="spinning"] #editor { opacity: .12; }
+
+button {
+  min-height: 44px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.primary {
+  display: block;
+  width: 100%;
+  min-height: 62px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 22px;
+}
+.primary:active { transform: scale(.98); }
+.primary:disabled { background: #dfe2e8; color: var(--muted); }
+
+#form { display: flex; margin-top: 18px; border-bottom: 2px solid var(--ink); }
+#input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px; /* 16px 未満だと iPhone が入力時に拡大する */
+}
+#input:focus-visible { outline: none; }
+#form:focus-within { border-color: var(--accent); }
+#form button, #clear { border-radius: 10px; padding: 0 18px; }
+#form button { margin: 0 0 8px 12px; background: #e3e7ff; color: var(--accent); }
+#form button:active { background: #cbd2ff; }
+#input::placeholder { color: var(--muted); opacity: 1; }
+#message { min-height: 1.4em; margin: 6px 0 4px; font-size: 14px; color: #c42b12; }
+
+#list { display: flex; flex-wrap: wrap; gap: 0 14px; margin: 0; padding: 0; list-style: none; }
+#list li { display: flex; align-items: center; max-width: 100%; font-weight: 700; }
+#list li::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--color);
+}
+#list span { overflow-wrap: anywhere; }
+#list button { flex: none; min-width: 44px; color: var(--muted); font-size: 20px; font-weight: 400; }
+#clear { margin-top: 10px; background: #eceef1; font-size: 15px; }
+#clear:active { background: #d9dce2; }
+
+/* 結果。止まったマスの色をそのまま敷く */
+#result { text-align: center; }
+#winner {
+  margin: 0 0 18px;
+  border-radius: 14px;
+  padding: 16px 14px;
+  background: var(--color);
+  font-size: clamp(32px, 11vw, 50px);
+  font-weight: 900;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+#back { width: 100%; margin-top: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  #disc, #needle { transition: none; }
+}

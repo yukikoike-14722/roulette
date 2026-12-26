@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ルーレット">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex">
+  <title>ルーレット</title>
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-state="edit">
+  <div id="stage">
+    <div id="view">
+      <div id="disc"><canvas id="wheel" role="img" aria-label="ルーレット"></canvas></div>
+    </div>
+    <div id="needle"></div>
+    <div id="burst" aria-hidden="true"></div>
+  </div>
+
+  <main id="editor">
+    <button id="spin" class="primary" type="button">回す</button>
+    <form id="form">
+      <input id="input" type="text" aria-label="候補" placeholder="候補を入れる" autocomplete="off" enterkeyhint="done">
+      <button type="submit">追加</button>
+    </form>
+    <p id="message" role="status"></p>
+    <ul id="list"></ul>
+    <button id="clear" type="button">全部消す</button>
+  </main>
+
+  <section id="result" aria-live="polite" hidden>
+    <p id="winner"></p>
+    <button id="again" class="primary" type="button">もう1回</button>
+    <button id="back" type="button">候補に戻る</button>
+  </section>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
